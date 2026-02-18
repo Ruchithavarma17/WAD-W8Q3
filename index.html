@@ -1,0 +1,54 @@
+<html>
+<head>
+<title>Marks Calculator</title>
+
+<script>
+function calculate() {
+
+    var m1 = parseInt(document.getElementById("m1").value);
+    var m2 = parseInt(document.getElementById("m2").value);
+    var m3 = parseInt(document.getElementById("m3").value);
+    var m4 = parseInt(document.getElementById("m4").value);
+    var m5 = parseInt(document.getElementById("m5").value);
+
+    var total = m1 + m2 + m3 + m4 + m5;
+    var avg = total / 5;
+
+    var grade;
+
+    if(avg >= 90)
+        grade = "A";
+    else if(avg >= 75)
+        grade = "B";
+    else if(avg >= 60)
+        grade = "C";
+    else if(avg >= 40)
+        grade = "D";
+    else
+        grade = "Fail";
+
+    document.getElementById("output").innerHTML =
+        "Total = " + total + "<br>" +
+        "Average = " + avg + "<br>" +
+        "Grade = " + grade;
+}
+</script>
+
+</head>
+
+<body>
+
+<h3>Enter Marks</h3>
+
+Subject 1: <input type="text" id="m1"><br><br>
+Subject 2: <input type="text" id="m2"><br><br>
+Subject 3: <input type="text" id="m3"><br><br>
+Subject 4: <input type="text" id="m4"><br><br>
+Subject 5: <input type="text" id="m5"><br><br>
+
+<button onclick="calculate()">Calculate</button>
+
+<p id="output"></p>
+
+</body>
+</html>
